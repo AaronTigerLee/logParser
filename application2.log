@@ -1,4 +1,6 @@
 2026-12-14 09:00:00 INFO Application started
 2026-12-14 09:01:00 WARNING High memory usage
-INVALID LOG ENTRY
+INVALID
+
 2026-12-14 09:03:00 ERROR Database connection failed
+2026-12-14 09:03:00 CRITICAL Operation failed

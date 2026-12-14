@@ -1,38 +1,41 @@
-# [x] Create function called parse_log_file() and main().
-# [x] Accept file path and create dicitonary with log type counts.
-# [ ] main() should execute and show results.
-# [x] Use typehints.
-# [ ] Handle missing files and malformed entries.
-# [ ] Empty files return 0 counts.
-# No external libraries.
-# Application should not crash for malformed entries. Continue processing the rest of the log.
-
-from pathlib import Path
 import os
+import sys
 
 def main():
-    print("Hello World!")
-    typeCounts = parse_log_file("./application2.log")
-    print(typeCounts)
+    # Input is provided via argument. 
+    type_counts = parse_log_file(sys.argv[1])
+    print(type_counts)
 
-def parse_log_file(file_path: str | os.PathLike) -> dict:
-    typeCounts: dict = {
+def parse_log_file(
+    file_path: str | os.PathLike[str]
+) -> dict[str,int]:
+
+    type_counts: dict[str,int] = {
         "INFO": 0,
         "WARNING": 0,
         "ERROR": 0
     }
-    with open(file_path, "r", encoding="utf-8") as f:
-        try:
-            generator = (line.split()[2] for line in f)
-            for word in generator:
+
+    try:
+        with open(file_path, "r", encoding="utf-8") as f:
+            for line in f:
+                # If the log line is blank, ignore and continue execution.
+                if line == "":
+                    break
                 try:
-                    typeCounts[word] += 1
+                    severity = (line.split()[2])
+                    type_counts[severity] += 1
                 except IndexError:
-                    print("Skipping non-standard line.")
-        except:
-            print("Cannot parse.")
-            
-    return typeCounts
+                    print("Non-standard log line detected. Continuing execution.")
+                except KeyError:
+                    print(f"Log line type is not INFO, WARNING, or ERROR.")
+                    print("Irregular log line: ")
+                    print(line)
+
+    except FileNotFoundError:
+        print("Log does not exist.")
+
+    return type_counts
 
 if __name__ == "__main__":
     main()
