@@ -1,0 +1,6 @@
+2026-12-14 09:00:00 INFO Application started
+2026-12-14 09:01:00 INFO User authenticated
+2026-12-14 09:02:00 WARNING High memory usage
+2026-12-14 09:03:00 ERROR Database connection failed
+2026-12-14 09:04:00 INFO Application recovered
+2026-12-14 09:05:00 ERROR Request timeout
