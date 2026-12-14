@@ -34,4 +34,5 @@ def parse_log_file(file_path: str | os.PathLike) -> dict:
             
     return typeCounts
 
-main()
+if __name__ == "__main__":
+    main()
