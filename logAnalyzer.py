@@ -5,7 +5,7 @@ class LogAnalyzer:
 
     def __init__(self, file_path: str | os.PathLike[str]):
         self.file_path: str | os.PathLike[str] = file_path
-        self.type_counts: dict[str,int] = {
+        self._type_counts: dict[str,int] = {
             "INFO": 0,
             "WARNING": 0,
             "ERROR": 0
@@ -36,8 +36,8 @@ class LogAnalyzer:
     def parse_log_file(self) -> dict[str,int]:
 
         # Reset type counts on parse start
-        for key in self.type_counts:
-            self.type_counts[key] = 0
+        for key in self._type_counts:
+            self._type_counts[key] = 0
 
         try:
             with open(self.file_path, "r", encoding="utf-8") as f:
@@ -47,7 +47,7 @@ class LogAnalyzer:
                     if self._is_valid_log_entry(line):
                         try:
                             severity = (line.split()[2])
-                            self.type_counts[severity] += 1
+                            self._type_counts[severity] += 1
                         except KeyError:
                             print(f"Unsupported log level detected: {severity}")
                             continue
@@ -62,11 +62,11 @@ class LogAnalyzer:
         except FileNotFoundError:
             print("Log does not exist.")
 
-        return self.type_counts
+        return self._type_counts.copy()
 
     def display_summary(self) -> None:
         print("Log Analysis Summary")
         print("--------------------------")
-        for severity, count in self.type_counts.items():
+        for severity, count in self._type_counts.items():
             print(f"{severity}:\t{count}")
 
