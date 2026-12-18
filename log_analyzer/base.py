@@ -4,7 +4,7 @@ from typing import Self
 
 class LogAnalyzer(ABC):
 
-    def __init__(self, file_path: str | os.PathLike[str]):
+    def __init__(self, file_path: str | os.PathLike[str]) -> None:
         self.file_path: str | os.PathLike[str] = file_path
         self._type_counts: dict[str, int] = {
             "INFO": 0,
