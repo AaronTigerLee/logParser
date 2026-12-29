@@ -16,4 +16,5 @@ dev = [
 ]
 
 [tool.setuptools.packages.find]
+include = ["log_analyzer", "log_analyzer.*"]
 namespaces = false
