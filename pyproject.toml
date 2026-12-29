@@ -1,11 +1,11 @@
 [build-system]
-requires = ["setuptools"]
+requires = ["setuptools>=64"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "log-analyzer"
 version = "0.1.0"
-description = "A log parser that analyzes and counts the number of types of log lines in a log file"
+description = "An extensible Python log analyzer supporting multiple log formats and severity analysis."
 requires-python = ">=3.11"
 
 dependencies = []
