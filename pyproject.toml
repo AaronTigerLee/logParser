@@ -7,6 +7,7 @@ name = "log-analyzer"
 version = "0.1.0"
 description = "An extensible Python log analyzer supporting multiple log formats and severity analysis."
 requires-python = ">=3.11"
+readme = "README.md"
 
 dependencies = []
 
